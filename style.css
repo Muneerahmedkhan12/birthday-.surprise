@@ -1,0 +1,122 @@
+/* GLOBAL STYLES */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#a18cd1);background-size:400% 400%;animation:gradientBG 15s ease infinite;overflow:hidden;}
+@keyframes gradientBG{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* STARS */
+.star{position:absolute;background:white;border-radius:50%;opacity:.5;animation:twinkle 2s infinite;}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:.3;}50%{transform:scale(1.5);opacity:1;}}
+
+/* BALLOONS */
+.balloon{position:absolute;bottom:-120px;width:45px;height:55px;border-radius:50%;animation:float 10s infinite ease-in;}
+@keyframes float{100%{transform:translateY(-120vh);opacity:0;}}
+
+/* LOGIN CARD */
+.login-card{background:rgba(255,255,255,.15);backdrop-filter:blur(20px);padding:50px 40px;border-radius:30px;width:380px;text-align:center;}
+h2{color:#fff;margin-bottom:25px;}
+.input-group{margin-bottom:20px;text-align:left;}
+label{color:#fff;font-size:.85rem;}
+input{width:100%;padding:14px;border-radius:12px;border:none;margin-top:8px;}
+button{width:100%;padding:15px;border:none;border-radius:12px;background:#ff6b6b;color:white;font-size:1.1rem;cursor:pointer;}
+#errorMsg{margin-top:15px;color:white;}
+
+/* TOP GREETING */
+#topGreeting{position:fixed;top:30px;width:100%;text-align:center;font-size:3rem;color:white;display:none;}
+
+/* COUNTDOWN */
+#countdownPage{display:none;text-align:center;color:white;}
+#timer{
+    display:inline-block;
+    font-size:2.5rem;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-align:center;
+}
+#timer span{
+    margin:0 4px;
+    padding:4px 8px;
+    background: rgba(255,200,100,0.2);
+    border-radius:6px;
+    min-width:40px;
+    text-align:center;
+}
+
+/* CAKE */
+.cake{margin:80px auto 0;width:240px;height:190px;position:relative;animation:cakeBounce 2s ease-in-out infinite;}
+.layer{position:absolute;width:100%;height:60px;background:rgb(241,163,176);border-radius:12px;}
+.layer:nth-child(1){bottom:0;}
+.layer:nth-child(2){bottom:60px;width:90%;left:5%;}
+.layer:nth-child(3){bottom:120px;width:80%;left:10%;}
+.candle{position:absolute;top:-35px;left:50%;transform:translateX(-50%);width:14px;height:35px;background:white;border-radius:3px;}
+.flame{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:16px;height:20px;background:orange;border-radius:50%;box-shadow:0 0 20px rgba(255,140,0,0.7);animation:flameFlicker 0.6s infinite;}
+@keyframes flameFlicker{0%{transform:translateX(-50%) translateY(0) scale(1) rotate(0deg);background:orange;box-shadow:0 0 20px rgba(255,140,0,0.7);}25%{transform:translateX(-50%) translateY(-2px) scale(1.1,1) rotate(-5deg);background:rgb(255,165,0);box-shadow:0 0 25px rgba(255,165,0,0.8);}50%{transform:translateX(-50%) translateY(0) scale(1.05,1) rotate(5deg);background:rgb(255,200,0);box-shadow:0 0 30px rgba(255,200,0,0.9);}75%{transform:translateX(-50%) translateY(-1px) scale(1,1.1) rotate(-3deg);background:rgb(255,140,0);box-shadow:0 0 22px rgba(255,140,0,0.7);}100%{transform:translateX(-50%) translateY(0) scale(1) rotate(0deg);background:orange;box-shadow:0 0 20px rgba(255,140,0,0.7);}}
+@keyframes cakeBounce{0%,100%{transform: translateY(0);}50%{transform: translateY(-10px);}}
+.cake .layer{box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.cake::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);border-radius:12px;animation:sparkle 2s infinite;}
+@keyframes sparkle{0%,100%{transform:scale(1);opacity:0.8;}50%{transform:scale(1.1);opacity:1;}}
+
+/* SURPRISE PAGE */
+#surpriseContent{display:none;position:fixed;top:40%;left:50%;transform:translate(-50%,-40%);text-align:center;color:white;opacity:1;}
+#surpriseContent.fade-slide{animation:fadeOut 1s forwards;}
+@keyframes fadeOut{0%{opacity:1;}100%{opacity:0;}}
+
+/* NEXT PAGE */
+#nextPage{display:none;position:fixed;top:0;left:0;width:100%;height:100%;text-align:center;color:white;padding:150px 20px 50px;background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#a18cd1);background-size:400% 400%;animation:gradientBG 15s ease infinite;opacity:0;transition:opacity 1.5s ease-in-out;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#nextPage.show{display:block;animation:fadeIn 1s forwards;}
+@keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+
+/* Sparkles */
+.candle-sparkle{position:absolute;width:6px;height:6px;background:yellow;border-radius:50%;pointer-events:none;animation:sparkleMove 0.8s forwards;opacity:0.9;}
+@keyframes sparkleMove{0%{transform:translate(0,0) scale(1);opacity:1;}50%{transform:translate(var(--x),var(--y)) scale(1.5);opacity:0.7;}100%{transform:translate(var(--x),var(--y)) scale(0.5);opacity:0;}}
+
+/* MOBILE & TABLET SCALING */
+@media(max-width:768px){
+    .login-card{width:320px;padding:45px 30px;}
+    #topGreeting{font-size:2.5rem;}
+    .cake{width:200px;height:160px;}
+    .layer:nth-child(2){width:90%;left:5%;}
+    .layer:nth-child(3){width:80%;left:10%;}
+    .candle{width:12px;height:30px;}
+    .flame{width:14px;height:17px;top:-15px;}
+    #nextPage{padding-top:140px;}
+}
+@media(max-width:480px){
+    #topGreeting{font-size:2rem;}
+    #timer{font-size:1.8rem;}
+    .cake{width:180px;height:140px;}
+    .candle{width:10px;height:25px;}
+    .flame{width:12px;height:15px;top:-12px;}
+    .login-card{width:300px;padding:40px 30px;}
+    #nextPage{padding-top:120px;}
+}
+
+/* RESPONSIVE IMAGE */
+.next-page-content .image-side img {
+    width:100%;
+    max-width:400px;
+    height:auto;
+    border-radius:20px;
+    display:block;
+    margin:20px auto 0;
+}
+@media (max-width:480px) {
+    .next-page-content .image-side img {max-width:250px;margin-top:15px;}
+}
+
+/* NEXT BUTTON */
+#goNextBtn{
+    display:block;
+    margin:30px auto 0;
+    padding:15px 25px;
+    font-size:1.2rem;
+    border:none;
+    border-radius:12px;
+    background:#f0932b;
+    color:white;
+    cursor:pointer;
+    transition: transform 0.3s ease;
+}
+#goNextBtn:hover{transform:scale(1.1);}
+@media (max-width:480px){
+    #goNextBtn{font-size:1rem;padding:12px 20px;}
+}

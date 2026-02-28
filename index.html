@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Surprise | Unlock the Magic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="topGreeting"></div>
+
+<!-- LOGIN PAGE -->
+<div class="login-card" id="loginCard">
+<h2>✨ Welcome! ✨</h2>
+<form id="loginForm">
+    <div class="input-group">
+        <label>Birthday Name</label>
+        <input type="text" id="username" required>
+    </div>
+    <div class="input-group">
+        <label>Secret Key</label>
+        <input type="password" id="password" required>
+    </div>
+    <button type="submit">Unlock Surprise 🎁</button>
+</form>
+<p id="errorMsg"></p>
+</div>
+
+<!-- COUNTDOWN PAGE -->
+<div id="countdownPage" style="display:none;">
+<h1> 😋SABR 😙</h1>
+<p>Itni jaldi kia ha</p>
+<div id="timer"></div>
+</div>
+
+<!-- SURPRISE PAGE -->
+<div id="surpriseContent" style="display:none;">
+    <div class="cake">
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <button id="goNextBtn">Yaha mere shehzadi ✨</button>
+</div>
+
+<!-- NEXT PAGE -->
+<div id="nextPage">
+    <div class="next-page-content">
+        <div class="text-side">
+            <h1>🌟 🎈Happy birthday Golo Molo🎈🌟</h1>
+            <p>
+            Mere jan Happy Birthday or ma tujhy os letter ma to kuch acha lekh kr de nhi paya per hn ab yaha par bhot kuch bolna chahte ma tere se tu mere zindagi mera sab kuch ha tu or ma hamesha tere sath ho chahe halat jese bhe ho kuch bhe hoe tu mere dunya ha mere har dua ma bas tu ha Inshallah zaror melege bhe mujhy mera pyara sa golo molo bacha 😂 mera bachaaa ha tu 😙 mere pyari se biwi ha tu mere shehzadi bas mere tere se shadi hojae yahe aik dua or tu thek re bas Inshallah sab qabool hogi bhot sara khayal rakh apna mujhy apni shehzadi golo molo he pasand ha bas jab tak ma ajao per akr to wese he mana asa wesa khayal rakhna hana or kush re hamesha agli birthhday Inshallah mere sath bnaeo or tu bhot strong ha I am proud of you 😎 Ich liebe dich or I love you sooooooooooooooo muchhh mere zindagi mere kuku mera teddy bear mera bacha 😙💖
+            </p>
+        </div>
+
+        <div class="image-side">
+            <img src="irthday.jpg" alt="">
+        </div>
+    </div>
+</div>
+
+<!-- 🎵 BACKGROUND MUSIC (iPhone Optimized) -->
+<audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
